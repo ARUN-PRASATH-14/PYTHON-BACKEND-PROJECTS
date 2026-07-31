@@ -2,9 +2,14 @@ import os
 import json
 from tinydb import TinyDB, Query
 
-# Ensure database directory exists
-DB_DIR = os.path.dirname(os.path.abspath(__file__))
+# Ensure database directory exists (support Vercel serverless /tmp)
+if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+    DB_DIR = "/tmp"
+else:
+    DB_DIR = os.path.dirname(os.path.abspath(__file__))
+
 DB_FILE = os.path.join(DB_DIR, "preptrack_db.json")
+
 
 # Ensure DB file exists and contains valid JSON to prevent JSONDecodeError
 if not os.path.exists(DB_FILE) or os.path.getsize(DB_FILE) == 0:
