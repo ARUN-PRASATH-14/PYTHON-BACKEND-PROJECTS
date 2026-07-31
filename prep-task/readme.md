@@ -31,6 +31,7 @@ A simple and modern interview preparation tracker built using <b>FastAPI</b>, <b
 
 # ✨ Overview
 Demo-link : https://prep-track-eight.vercel.app/
+
 **PrepTrack** is a modern interview preparation tracker that helps students stay consistent during placement preparation.
 
 Instead of maintaining notes or spreadsheets, users can organize their preparation in one place by tracking:
