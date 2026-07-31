@@ -40,7 +40,8 @@ Instead of manually sorting files, this application categorizes them into folder
   <img src="assets/demo.gif" width="800">
 </p>
 
-![Uploading image.png…]()
+<img width="276" height="365" alt="image" src="https://github.com/user-attachments/assets/47ebdf73-16e6-4678-9bd4-acb4ae51da3e" />
+
 
 ---
 
