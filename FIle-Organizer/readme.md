@@ -33,6 +33,17 @@ Instead of manually sorting files, this application categorizes them into folder
 
 ---
 
+
+## 🎥 Demo
+
+<p align="center">
+  <img src="assets/demo.gif" width="800">
+</p>
+
+---
+
+
+
 # ✨ Features
 
 ✅ Scan any folder
@@ -209,6 +220,8 @@ This project helps you learn:
 - ⭐ Drag & Drop Support
 
 ---
+
+
 
 # 👨‍💻 Author
 
