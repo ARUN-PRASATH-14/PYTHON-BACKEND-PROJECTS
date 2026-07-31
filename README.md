@@ -144,25 +144,111 @@ Currently learning and building with
 
 ---
 
-# 📊 GitHub Stats
+# 🎯 Learning Outcomes
 
-<p align="center">
+This repository has helped me strengthen my understanding of:
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=ARUN-PRASATH-14&show_icons=true&theme=tokyonight&hide_border=true"/>
-
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ARUN-PRASATH-14&layout=compact&theme=tokyonight&hide_border=true"/>
-
-</p>
+- ✅ Python Backend Development
+- ✅ REST API Design
+- ✅ CRUD Operations
+- ✅ Modular Project Structure
+- ✅ File Handling
+- ✅ JSON & TinyDB Storage
+- ✅ Backend Architecture
+- ✅ Error Handling
+- ✅ API Testing
+- ✅ Clean Code Principles
 
 ---
 
-# 🔥 Contribution Graph
+# 📌 Development Principles
 
-<p align="center">
+While building these projects, I focus on:
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=ARUN-PRASATH-14&theme=tokyo-night&hide_border=true"/>
+- 🧩 Writing modular and reusable code
+- 📁 Maintaining clean folder structures
+- ⚡ Building lightweight and efficient APIs
+- 🛡 Implementing proper validation and error handling
+- 📖 Following readable coding practices
+- 🔄 Continuous learning through practical projects
 
-</p>
+---
+
+# 🚀 Backend Roadmap
+
+### ✅ Completed
+
+- REST APIs
+- FastAPI
+- File Handling
+- TinyDB
+- JSON Storage
+- CLI Applications
+- Backend Project Structure
+
+### 🔄 Currently Learning
+
+- Flask
+- Django
+- Authentication
+- JWT
+- SQL Databases
+- PostgreSQL
+- Redis
+
+### 🎯 Next Goals
+
+- Docker
+- Celery
+- WebSockets
+- Microservices
+- Background Jobs
+- API Deployment
+- CI/CD
+
+---
+
+# 💼 Repository Highlights
+
+✨ Practical backend applications
+
+⚡ REST API development
+
+🗂 Organized project architecture
+
+📦 Reusable Python modules
+
+🔒 Input validation & error handling
+
+📄 Clean and maintainable code
+
+🛠 Real-world backend learning
+
+---
+
+# 📚 Featured Topics
+
+- Python Programming
+- FastAPI
+- Flask
+- Django
+- REST APIs
+- Backend Architecture
+- File Handling
+- Automation
+- JSON
+- TinyDB
+- SQLite
+- API Documentation
+- Command Line Applications
+- Software Engineering Fundamentals
+
+---
+# 📖 Repository Vision
+
+This repository is a collection of backend projects created to learn modern Python development by building practical applications instead of relying only on tutorials.
+
+Each project focuses on solving a real-world problem while improving software engineering skills, backend architecture, and clean coding practices.
 
 ---
 
