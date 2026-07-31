@@ -1,80 +1,264 @@
-# PrepTrack - Placement & Technical Interview Tracker 🚀
+<div align="center">
 
-PrepTrack is a clean, practical web application designed for students and junior developers to track daily interview preparation tasks, solved coding problems, active study streaks, and placement analytics.
+# 🚀 PrepTrack
 
-Built with **FastAPI**, **TinyDB**, **Tailwind CSS**, and **Vanilla JavaScript**.
+### *Placement & Technical Interview Tracker*
 
----
+<p>
+A simple and modern interview preparation tracker built using <b>FastAPI</b>, <b>TinyDB</b>, <b>HTML</b>, <b>Tailwind CSS</b> and <b>JavaScript</b>.
+</p>
 
-## 🌟 Features
+<br>
 
-- **📊 Dashboard Overview**: Real-time stats (Total Tasks, Completed Tasks, Pending Tasks, Solved Problems, Active Streak, Total Study Hours).
-- **📋 Daily Task Tracker**: Create, edit, and filter tasks by topic, status, and category (**Coding Practice**, **Concept Revision**, **Mock Interview**, **System Design**, **Behavioral Prep**).
-- **💻 Coding Problem Tracker**: Keep track of questions solved on **LeetCode**, **HackerRank**, **GeeksforGeeks**, **CodeChef**, and **Codeforces**. Record difficulty levels, solution approach notes, and time spent.
-- **🔥 Active Streak & Time Tracker**: Automatic daily streak counter and study time tracking.
-- **📈 Visual Analytics**: Interactive Chart.js charts displaying topic distributions, difficulty breakdowns, platform stats, and 7-day preparation trends.
-- **🔐 Multi-User JWT Auth & Password Reset**: Secure user registration, password hashing with `bcrypt`, JWT authentication, and interactive password visibility toggles (`fa-eye`).
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-Frontend-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![TinyDB](https://img.shields.io/badge/TinyDB-Database-F39C12?style=for-the-badge)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
----
+<br>
 
-## 🛠️ Tech Stack
-
-- **Backend**: FastAPI, Pydantic, TinyDB, PyJWT, bcrypt
-- **Frontend**: HTML5, Tailwind CSS, Vanilla JavaScript, Chart.js, FontAwesome 6
-- **Server**: Uvicorn
+![GitHub stars](https://img.shields.io/github/stars/ARUN-PRASATH-14/PYTHON-BACKEND-PROJECTS?style=social)
+![GitHub forks](https://img.shields.io/github/forks/ARUN-PRASATH-14/PYTHON-BACKEND-PROJECTS?style=social)
 
 ---
 
-## 📂 Folder Structure
+### 📚 Track • 📈 Improve • 🎯 Crack Placements
+
+</div>
+
+---
+
+# ✨ Overview
+
+**PrepTrack** is a modern interview preparation tracker that helps students stay consistent during placement preparation.
+
+Instead of maintaining notes or spreadsheets, users can organize their preparation in one place by tracking:
+
+- ✅ Daily study tasks
+- 💻 Solved coding questions
+- 🔥 Interview preparation streaks
+- 📊 Study progress
+- 📈 Preparation analytics
+
+---
+
+# 🎯 Features
+
+| Feature | Description |
+|---------|-------------|
+| 📋 Task Manager | Create, edit, complete and delete study tasks |
+| 💻 Coding Tracker | Store solved coding questions |
+| 📊 Dashboard | View interview preparation progress |
+| 🔥 Daily Streak | Stay consistent with preparation |
+| ⏱ Study Hours | Track daily learning time |
+| 📈 Analytics | Charts and preparation statistics |
+| 🔍 Search & Filter | Quickly find tasks and problems |
+| 📱 Responsive UI | Desktop & Mobile Friendly |
+
+---
+
+# 🖥 Dashboard Preview
+
+> Replace these with your screenshots later.
+
+## 🏠 Dashboard
 
 ```
+📊 Dashboard
+──────────────────────────
+
+✔ Total Tasks
+
+✔ Completed
+
+✔ Pending
+
+✔ Solved Problems
+
+✔ Current Streak
+
+✔ Progress
+
+📈 Charts
+
+📅 Recent Activity
+```
+
+---
+
+# 🛠 Tech Stack
+
+| Layer | Technology |
+|--------|------------|
+| ⚡ Backend | FastAPI |
+| 💾 Database | TinyDB |
+| 🎨 Frontend | HTML5 |
+| 🎨 Styling | Tailwind CSS |
+| ⚙ JavaScript | Vanilla JS |
+| 📊 Charts | Chart.js |
+| 🔐 Authentication | JWT + bcrypt |
+| 🚀 Server | Uvicorn |
+
+---
+
+# 📂 Project Structure
+
+```text
 PrepTrack/
+│
 ├── app/
-│   ├── main.py                     # FastAPI application entrypoint & static route mounting
+│   ├── main.py
 │   ├── database/
-│   │   ├── database.py             # TinyDB instance & JSON integrity auto-healing guard
-│   │   └── preptrack_db.json       # Local database JSON storage
 │   ├── models/
-│   │   ├── user.py                 # Auth & user schemas
-│   │   ├── task.py                 # Task schemas & category validation
-│   │   └── problem.py              # Coding problem schemas
 │   ├── routes/
-│   │   ├── auth.py                 # Auth endpoints (/api/auth)
-│   │   ├── tasks.py                # Task endpoints (/api/tasks)
-│   │   ├── problems.py             # Problem endpoints (/api/problems)
-│   │   ├── progress.py             # Summary metrics (/api/progress)
-│   │   └── analytics.py            # Analytics chart endpoints (/api/analytics)
 │   ├── services/
-│   │   ├── auth_service.py         # Registration & auth business logic
-│   │   ├── task_service.py         # Task CRUD logic
-│   │   ├── problem_service.py      # Coding problem tracker logic
-│   │   ├── progress_service.py     # Streaks & study time calculations
-│   │   └── analytics_service.py    # Chart aggregation algorithms
 │   └── utils/
-│       └── helpers.py              # Direct bcrypt password hashing & JWT token validation
+│
 ├── templates/
-│   └── index.html                  # Main application UI template (Tailwind CSS + Rich UI)
+│   └── index.html
+│
 ├── static/
-│   ├── style.css                   # Custom styling & glassmorphism components
-│   └── script.js                   # Application state, Fetch API handlers & Chart.js logic
-├── requirements.txt                # Dependency list
-└── README.md                       # Documentation
+│   ├── style.css
+│   └── script.js
+│
+├── requirements.txt
+│
+└── README.md
 ```
 
 ---
 
-## 🚀 How to Run
+# 🚀 Getting Started
 
-1. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+## 1️⃣ Clone Repository
 
-2. **Start Server**:
-   ```bash
-   uvicorn app.main:app --port 8000 --reload
-   ```
+```bash
+git clone https://github.com/ARUN-PRASATH-14/PYTHON-BACKEND-PROJECTS.git
+```
 
-3. **Open Application**:
-   - Web App: [http://127.0.0.1:8000](http://127.0.0.1:8000)
-   - API Docs: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+---
+
+## 2️⃣ Create Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+---
+
+## 3️⃣ Activate
+
+### Windows
+
+```bash
+.venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+source .venv/bin/activate
+```
+
+---
+
+## 4️⃣ Install Requirements
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 5️⃣ Run Server
+
+```bash
+uvicorn app.main:app --reload
+```
+
+---
+
+## 🌍 Open
+
+### 🖥 Application
+
+```
+http://127.0.0.1:8000
+```
+
+### 📘 Swagger API
+
+```
+http://127.0.0.1:8000/docs
+```
+
+---
+
+# 📊 API Modules
+
+| Module | Endpoint |
+|---------|----------|
+| 🔐 Authentication | `/api/auth` |
+| 📋 Tasks | `/api/tasks` |
+| 💻 Problems | `/api/problems` |
+| 📈 Progress | `/api/progress` |
+| 📊 Analytics | `/api/analytics` |
+
+---
+
+# 📈 Future Improvements
+
+- 📅 Calendar View
+- 🌙 Dark Mode
+- 📧 Email Reminder
+- 📤 Export Progress
+- ☁ Cloud Database
+- 📱 Mobile Version
+- 🔔 Notifications
+- 🏆 Achievement Badges
+
+---
+
+# 📸 Screenshots
+
+| Dashboard | Analytics |
+|------------|-----------|
+| *(Add Screenshot)* | *(Add Screenshot)* |
+
+| Task Manager | Problem Tracker |
+|--------------|-----------------|
+| *(Add Screenshot)* | *(Add Screenshot)* |
+
+---
+
+# 💡 Why I Built This
+
+I created **PrepTrack** to improve my backend development skills with **FastAPI** while solving a real problem faced by students preparing for technical interviews. The project focuses on clean API design, modular architecture, frontend integration, and practical CRUD operations.
+
+---
+
+# 👨‍💻 Author
+
+### Arun Prasath C
+
+Computer Science Engineering Student
+
+⭐ Passionate about
+
+- Python
+- Backend Development
+- FastAPI
+- Django
+- AI/ML
+- Full Stack Development
+
+---
+
+<div align="center">
+
+### ⭐ If you like this project, consider giving it a Star ⭐
+
+Made with ❤️ using Python & FastAPI
+
+</div>
