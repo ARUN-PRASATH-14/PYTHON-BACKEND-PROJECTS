@@ -59,8 +59,9 @@ Instead of maintaining notes or spreadsheets, users can organize their preparati
 ---
 
 # 🖥 Dashboard Preview
+<img width="1886" height="857" alt="image" src="https://github.com/user-attachments/assets/9b08ad17-df26-4a4d-9eaa-074b6be5d8e1" />
 
-> Replace these with your screenshots later.
+
 
 ## 🏠 Dashboard
 
