@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepTrack | Student Interview & Placement Tracker</title>
+    <meta name="description" content="A personal dashboard for students to track daily interview prep tasks, solved coding problems, study hours, and placement analytics.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Manual CSS Stylesheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- ==================== AUTHENTICATION OVERLAY ==================== -->
+    <div id="auth-modal-overlay" class="modal-overlay auth-overlay active">
+        <div class="auth-card animate-fade-in">
+            <div class="auth-header">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-code-branch brand-icon"></i>
+                    <span class="brand-title">PrepTrack</span>
+                </div>
+                <p class="auth-subtitle">Placement & Technical Interview Tracker</p>
+            </div>
+
+            <!-- Auth Navigation Tabs -->
+            <div class="auth-tabs">
+                <button id="tab-login-btn" class="auth-tab-btn active" onclick="switchAuthTab('login')">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                </button>
+                <button id="tab-register-btn" class="auth-tab-btn" onclick="switchAuthTab('register')">
+                    <i class="fa-solid fa-user-plus"></i> Register
+                </button>
+                <button id="tab-reset-btn" class="auth-tab-btn" onclick="switchAuthTab('reset')">
+                    <i class="fa-solid fa-key"></i> Reset
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-username"><i class="fa-solid fa-user"></i> Username</label>
+                    <input type="text" id="login-username" class="form-input" placeholder="e.g. arun77" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="login-password" class="form-input" placeholder="Enter password" required>
+                        <button type="button" class="toggle-password-btn" title="Toggle Password Visibility" onclick="togglePasswordVisibility('login-password', this)">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="forgot-link-wrapper">
+                    <a href="javascript:void(0)" onclick="switchAuthTab('reset')">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Login to Workspace</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="reg-username"><i class="fa-solid fa-user"></i> Username</label>
+                    <input type="text" id="reg-username" class="form-input" placeholder="Choose a username" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                    <input type="email" id="reg-email" class="form-input" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-fullname"><i class="fa-solid fa-id-card"></i> Full Name</label>
+                    <input type="text" id="reg-fullname" class="form-input" placeholder="Arun Prasath">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="reg-password" class="form-input" placeholder="Min. 6 characters" required minlength="6">
+                        <button type="button" class="toggle-password-btn" title="Toggle Password Visibility" onclick="togglePasswordVisibility('reg-password', this)">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-terracotta btn-block">
+                    <span>Create Account</span>
+                    <i class="fa-solid fa-seedling"></i>
+                </button>
+            </form>
+
+            <!-- Reset Password Form -->
+            <form id="reset-form" class="auth-form hidden" onsubmit="handleResetPassword(event)">
+                <div class="form-group">
+                    <label for="reset-username"><i class="fa-solid fa-user"></i> Registered Username</label>
+                    <input type="text" id="reset-username" class="form-input" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="reset-new-password"><i class="fa-solid fa-key"></i> New Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="reset-new-password" class="form-input" placeholder="Min. 6 characters" required minlength="6">
+                        <button type="button" class="toggle-password-btn" title="Toggle Password Visibility" onclick="togglePasswordVisibility('reset-new-password', this)">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reset-confirm-password"><i class="fa-solid fa-check-double"></i> Confirm New Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="reset-confirm-password" class="form-input" placeholder="Re-enter password" required minlength="6">
+                        <button type="button" class="toggle-password-btn" title="Toggle Password Visibility" onclick="togglePasswordVisibility('reset-confirm-password', this)">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Update Password</span>
+                    <i class="fa-solid fa-rotate"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP CONTAINER ==================== -->
+    <div id="app-container" class="app-layout hidden">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-code-branch brand-icon"></i>
+                <span class="brand-title">PrepTrack</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" onclick="switchNav('dashboard')">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#tasks" class="nav-item" onclick="switchNav('tasks')">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Daily Tasks</span>
+                </a>
+                <a href="#problems" class="nav-item" onclick="switchNav('problems')">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <span>Coding Tracker</span>
+                </a>
+                <a href="#progress" class="nav-item" onclick="switchNav('progress')">
+                    <i class="fa-solid fa-fire"></i>
+                    <span>Progress Log</span>
+                </a>
+                <a href="#analytics" class="nav-item" onclick="switchNav('analytics')">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-card">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div class="user-details">
+                        <span id="user-display-name" class="user-name">Student</span>
+                        <span id="user-display-username" class="user-handle">@student</span>
+                    </div>
+                    <button class="icon-btn logout-btn" title="Logout" onclick="handleLogout()">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Wrapper -->
+        <div class="main-wrapper">
+            
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="mobile-toggle-btn" onclick="toggleSidebar()">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 id="page-title" class="page-heading">Dashboard</h1>
+                </div>
+
+                <div class="navbar-right">
+                    <!-- Streak Pill -->
+                    <div class="stat-pill streak-pill" title="100% Completed Days Streak">
+                        <i class="fa-solid fa-fire flame-icon"></i>
+                        <span id="top-streak-count">0</span>
+                        <span class="pill-unit">Day Streak</span>
+                    </div>
+
+                    <!-- Study Hours Pill -->
+                    <div class="stat-pill hours-pill" title="Total Study Time Accumulation">
+                        <i class="fa-solid fa-clock"></i>
+                        <span id="top-study-hours">0.0</span>
+                        <span class="pill-unit">hrs</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <button class="btn btn-sm btn-primary" onclick="openTaskModal()">
+                        <i class="fa-solid fa-plus"></i> Task
+                    </button>
+                    <button class="btn btn-sm btn-terracotta" onclick="openProblemModal()">
+                        <i class="fa-solid fa-plus"></i> Problem
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Views Container -->
+            <main class="content-container">
+
+                <!-- 1. DASHBOARD VIEW -->
+                <section id="view-dashboard" class="view-section active animate-fade-in">
+                    <!-- KPI Cards Grid -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon icon-tasks">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-title">Total Tasks</span>
+                                <h2 id="kpi-total-tasks" class="kpi-num">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-icon icon-completed">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-title">Completed Tasks</span>
+                                <h2 id="kpi-completed-tasks" class="kpi-num">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-icon icon-pending">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-title">Pending Tasks</span>
+                                <h2 id="kpi-pending-tasks" class="kpi-num">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-icon icon-problems">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-title">Solved Problems</span>
+                                <h2 id="kpi-solved-problems" class="kpi-num">0</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Banner -->
+                    <div class="progress-banner">
+                        <div class="banner-top">
+                            <div>
+                                <h3>Overall Placement Progress</h3>
+                                <p>Finish 100% of your daily assigned tasks to build up your active streak.</p>
+                            </div>
+                            <div class="banner-pct">
+                                <span id="dash-completion-pct">0%</span>
+                            </div>
+                        </div>
+                        <div class="progress-track">
+                            <div id="dash-progress-fill" class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Grid -->
+                    <div class="dashboard-grid">
+                        <!-- Recent Activity List -->
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity Feed</h3>
+                                <button class="link-btn" onclick="switchNav('progress')">View History</button>
+                            </div>
+                            <ul id="dash-recent-activity" class="rich-list">
+                                <li class="empty-list-item">
+                                    <i class="fa-solid fa-inbox"></i>
+                                    <p>No activity logged yet. Add a daily task or solve a coding problem!</p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Target Snapshot Card -->
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-bullseye"></i> Prep Snapshot</h3>
+                            </div>
+                            <ul class="snapshot-list">
+                                <li>
+                                    <span>Active Streak (100% Complete)</span>
+                                    <span id="dash-streak-badge" class="badge badge-amber"><i class="fa-solid fa-fire"></i> 0 Days</span>
+                                </li>
+                                <li>
+                                    <span>Total Preparation Time</span>
+                                    <span id="dash-hours-badge" class="badge badge-emerald">0.0 Hours</span>
+                                </li>
+                                <li>
+                                    <span>Weekly Solved Problems</span>
+                                    <span id="dash-weekly-badge" class="badge badge-sand">0 Problems</span>
+                                </li>
+                            </ul>
+                            <div class="quick-action-stack">
+                                <button class="btn btn-outline btn-block" onclick="openTaskModal()">
+                                    <i class="fa-solid fa-plus"></i> Add Daily Task
+                                </button>
+                                <button class="btn btn-terracotta btn-block" onclick="openProblemModal()">
+                                    <i class="fa-solid fa-terminal"></i> Log Solved Problem
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. TASKS VIEW -->
+                <section id="view-tasks" class="view-section hidden animate-fade-in">
+                    <div class="toolbar-card">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="task-search-input" class="form-input" placeholder="Search tasks by title, topic, or notes..." oninput="loadTasks()">
+                        </div>
+                        <div class="toolbar-actions">
+                            <select id="task-topic-filter" class="form-select" onchange="loadTasks()">
+                                <option value="">All Topics</option>
+                                <option value="Data Structures">Data Structures</option>
+                                <option value="Algorithms">Algorithms</option>
+                                <option value="System Design">System Design</option>
+                                <option value="Database / SQL">Database / SQL</option>
+                                <option value="Behavioral">Behavioral</option>
+                                <option value="Core CS Concepts">Core CS Concepts</option>
+                            </select>
+                            <select id="task-status-filter" class="form-select" onchange="loadTasks()">
+                                <option value="">All Status</option>
+                                <option value="false">Pending</option>
+                                <option value="true">Completed</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="openTaskModal()">
+                                <i class="fa-solid fa-plus"></i> Create Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Task Grid Container -->
+                    <ul id="tasks-list-container" class="item-card-grid">
+                        <!-- Loaded dynamically -->
+                    </ul>
+                </section>
+
+                <!-- 3. PROBLEMS VIEW -->
+                <section id="view-problems" class="view-section hidden animate-fade-in">
+                    <div class="toolbar-card">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="prob-search-input" class="form-input" placeholder="Search problem name, topic, notes..." oninput="loadProblems()">
+                        </div>
+                        <div class="toolbar-actions">
+                            <select id="prob-diff-filter" class="form-select" onchange="loadProblems()">
+                                <option value="">All Difficulties</option>
+                                <option value="Easy">Easy</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                            <select id="prob-platform-filter" class="form-select" onchange="loadProblems()">
+                                <option value="">All Platforms</option>
+                                <option value="LeetCode">LeetCode</option>
+                                <option value="HackerRank">HackerRank</option>
+                                <option value="GeeksforGeeks">GeeksforGeeks</option>
+                                <option value="CodeChef">CodeChef</option>
+                                <option value="Codeforces">Codeforces</option>
+                            </select>
+                            <button class="btn btn-terracotta" onclick="openProblemModal()">
+                                <i class="fa-solid fa-plus"></i> Log Problem
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Solved Problems Grid -->
+                    <ul id="problems-list-container" class="item-card-grid">
+                        <!-- Loaded dynamically -->
+                    </ul>
+                </section>
+
+                <!-- 4. PROGRESS & ACTIVITY VIEW -->
+                <section id="view-progress" class="view-section hidden animate-fade-in">
+                    <div class="progress-hero-grid">
+                        <div class="hero-stat-card">
+                            <i class="fa-solid fa-fire text-amber"></i>
+                            <h2 id="progress-streak-val">0</h2>
+                            <p>100% Completed Day Streak</p>
+                        </div>
+                        <div class="hero-stat-card">
+                            <i class="fa-solid fa-stopwatch text-emerald"></i>
+                            <h2 id="progress-hours-val">0.0</h2>
+                            <p>Total Prep Time (Hours)</p>
+                        </div>
+                        <div class="hero-stat-card">
+                            <i class="fa-solid fa-award text-sand"></i>
+                            <h2 id="progress-solved-val">0</h2>
+                            <p>Coding Problems Solved</p>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-timeline"></i> Preparation Activity Timeline</h3>
+                        </div>
+                        <ul id="full-activity-log" class="rich-list">
+                            <!-- Loaded dynamically -->
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 5. ANALYTICS VIEW -->
+                <section id="view-analytics" class="view-section hidden animate-fade-in">
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3><i class="fa-solid fa-chart-pie"></i> Topic Distribution</h3>
+                            <div class="canvas-wrapper">
+                                <canvas id="chart-topic-pie"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3><i class="fa-solid fa-layer-group"></i> Difficulty Breakdown</h3>
+                            <div class="canvas-wrapper">
+                                <canvas id="chart-difficulty-doughnut"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3><i class="fa-solid fa-cubes"></i> Solved Platforms</h3>
+                            <div class="canvas-wrapper">
+                                <canvas id="chart-platform-bar"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3><i class="fa-solid fa-chart-line"></i> 7-Day Activity Trend</h3>
+                            <div class="canvas-wrapper">
+                                <canvas id="chart-timeline-line"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== TASK MODAL ==================== -->
+    <div id="task-modal" class="modal-overlay">
+        <div class="modal-card animate-scale-up">
+            <div class="modal-header">
+                <h3 id="task-modal-title"><i class="fa-solid fa-list-check"></i> Create Daily Task</h3>
+                <button class="modal-close-btn" onclick="closeTaskModal()">&times;</button>
+            </div>
+            <form id="task-form" class="modal-form" onsubmit="handleTaskSubmit(event)">
+                <input type="hidden" id="task-edit-id">
+                <div class="form-group">
+                    <label for="task-title-input">Task Title *</label>
+                    <input type="text" id="task-title-input" class="form-input" placeholder="e.g. Implement Binary Search Tree in Python" required>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="task-topic-input">Topic *</label>
+                        <input type="text" id="task-topic-input" class="form-input" placeholder="e.g. Data Structures" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority-input">Priority</label>
+                        <select id="task-priority-input" class="form-select">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label for="task-category-input">Category *</label>
+                        <select id="task-category-input" class="form-select">
+                            <option value="Coding Practice" selected>Coding Practice</option>
+                            <option value="Concept Revision">Concept Revision</option>
+                            <option value="Mock Interview">Mock Interview</option>
+                            <option value="System Design">System Design</option>
+                            <option value="Behavioral Prep">Behavioral Prep</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-time-input">Study Time</label>
+                        <select id="task-time-input" class="form-select">
+                            <option value="15">15 mins</option>
+                            <option value="30">30 mins</option>
+                            <option value="45" selected>45 mins</option>
+                            <option value="60">60 mins (1h)</option>
+                            <option value="90">90 mins (1.5h)</option>
+                            <option value="120">120 mins (2h)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-date-input">Due Date</label>
+                        <input type="date" id="task-date-input" class="form-input">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="task-desc-input">Description / Notes</label>
+                    <textarea id="task-desc-input" class="form-textarea" placeholder="Add study notes or key problem points..." rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeTaskModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== PROBLEM MODAL ==================== -->
+    <div id="problem-modal" class="modal-overlay">
+        <div class="modal-card animate-scale-up">
+            <div class="modal-header">
+                <h3 id="problem-modal-title"><i class="fa-solid fa-laptop-code"></i> Log Solved Problem</h3>
+                <button class="modal-close-btn" onclick="closeProblemModal()">&times;</button>
+            </div>
+            <form id="problem-form" class="modal-form" onsubmit="handleProblemSubmit(event)">
+                <input type="hidden" id="prob-edit-id">
+                <div class="form-group">
+                    <label for="prob-title-input">Problem Name *</label>
+                    <input type="text" id="prob-title-input" class="form-input" placeholder="e.g. 3Sum" required>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="prob-platform-input">Platform *</label>
+                        <select id="prob-platform-input" class="form-select" required>
+                            <option value="LeetCode">LeetCode</option>
+                            <option value="HackerRank">HackerRank</option>
+                            <option value="GeeksforGeeks">GeeksforGeeks</option>
+                            <option value="CodeChef">CodeChef</option>
+                            <option value="Codeforces">Codeforces</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prob-diff-input">Difficulty *</label>
+                        <select id="prob-diff-input" class="form-select" required>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="prob-topic-input">Topic / Pattern *</label>
+                        <input type="text" id="prob-topic-input" class="form-input" placeholder="e.g. Two Pointers" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prob-time-input">Time Spent (Minutes)</label>
+                        <input type="number" id="prob-time-input" class="form-input" min="1" max="600" value="25">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="prob-url-input">Problem URL</label>
+                    <input type="url" id="prob-url-input" class="form-input" placeholder="https://leetcode.com/problems/3sum/">
+                </div>
+                <div class="form-group">
+                    <label for="prob-notes-input">Approach / Notes</label>
+                    <textarea id="prob-notes-input" class="form-textarea" placeholder="Sort array then use two pointers. Time: O(N^2), Space: O(1)..." rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeProblemModal()">Cancel</button>
+                    <button type="submit" class="btn btn-terracotta">Save Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Application Script -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
