@@ -225,11 +225,13 @@ http://127.0.0.1:8000/docs
 
 | Dashboard | Analytics |
 |------------|-----------|
-| *(Add Screenshot)* | *(Add Screenshot)* |
+| <img width="1886" height="857" alt="image" src="https://github.com/user-attachments/assets/091a6b51-db44-4fce-b189-70ba7de269c1" />
+ | <img width="1533" height="767" alt="image" src="https://github.com/user-attachments/assets/7bff27d7-8046-494a-a28f-9950453c657a" />|
 
 | Task Manager | Problem Tracker |
 |--------------|-----------------|
-| *(Add Screenshot)* | *(Add Screenshot)* |
+| <img width="1511" height="768" alt="image" src="https://github.com/user-attachments/assets/f0e8e2ce-0db9-476f-ae12-b36183ae54a0" />
+ | <img width="1505" height="836" alt="image" src="https://github.com/user-attachments/assets/58b8750f-9357-4ffb-ab1a-e1e4a8e7e277" />|
 
 ---
 
