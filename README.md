@@ -1,34 +1,58 @@
+<h1 align="center">🚀 Python Backend Projects</h1>
 
-# 🚀 Python Backend Projects
+<p align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=26&duration=3500&pause=1000&center=true&vCenter=true&width=850&lines=Python+Backend+Development;Building+REST+APIs+with+FastAPI%2C+Flask+%26+Django;Learning+Backend+Engineering+Through+Projects;Always+Learning+%7C+Always+Building" />
+</p>
 
-> Building practical backend applications with Python while learning modern software engineering and API development.
+<p align="center">
 
-This repository contains hands-on backend applications that demonstrate my understanding of Python programming, backend architecture, API development, data storage, automation, and real-world problem solving.
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+
+<img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white"/>
+
+<img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white"/>
+
+<img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white"/>
+
+<img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge"/>
+
+</p>
+
+---
+
+# 🚀 About
+
+Building practical backend applications with Python while learning modern software engineering and API development.
+
+This repository contains hands-on backend applications that demonstrate my understanding of **Python programming, backend architecture, REST APIs, data storage, automation, and real-world problem solving.**
 
 ---
 
 # 💡 What I Can Build
 
-### 🌐 REST APIs
+## 🌐 REST APIs
+
 - CRUD APIs
-- Modular API architecture
-- JSON request & response handling
-- API validation with Pydantic
-- API documentation using Swagger/OpenAPI
+- Modular API Architecture
+- JSON Request & Response Handling
+- API Validation using Pydantic
+- Swagger / OpenAPI Documentation
 
 ---
 
-### ⚙ Backend Applications
-- Task Management Systems
-- File Management Utilities
-- Productivity Tools
-- Automation Scripts
-- CLI Applications
-- Backend Services
+## ⚙ Backend Applications
+
+- 📋 Task Management Systems
+- 📂 File Management Utilities
+- 📈 Productivity Applications
+- 🤖 Automation Scripts
+- 💻 CLI Applications
+- 🌐 Backend Services
 
 ---
 
-### 📂 File Handling
+## 📂 File Handling
+
 - JSON Storage
 - CSV Import & Export
 - File Organization
@@ -37,7 +61,8 @@ This repository contains hands-on backend applications that demonstrate my under
 
 ---
 
-### 🗄 Data Storage
+## 🗄 Data Storage
+
 - TinyDB
 - SQLite
 - JSON Database
@@ -46,8 +71,9 @@ This repository contains hands-on backend applications that demonstrate my under
 
 ---
 
-### 🔒 Backend Features
-- Authentication (Learning)
+## 🔒 Backend Features
+
+- Authentication *(Learning)*
 - Input Validation
 - Error Handling
 - Modular Project Structure
@@ -56,7 +82,7 @@ This repository contains hands-on backend applications that demonstrate my under
 
 ---
 
-### 🖥 Python Frameworks
+# 🖥 Frameworks
 
 Currently learning and building with
 
@@ -66,69 +92,36 @@ Currently learning and building with
 
 ---
 
-### 🛠 Backend Concepts
+# 🛠 Backend Concepts
 
 - REST API Design
 - Routing
 - Request Validation
 - Response Models
-- Dependency Management
+- Dependency Injection
 - File Upload Handling
 - Background Tasks
 - API Testing
-- Project Structure
 - Logging
 - Exception Handling
+- Clean Project Architecture
 
 ---
 
-# 📚 Repository Purpose
+# 🚀 Tech Stack
 
-The goal of this repository is to continuously improve my backend development skills by building practical applications and exploring modern Python frameworks.
+<p align="center">
 
-Every project focuses on writing clean, maintainable, and modular code while learning industry-standard backend development practices.
+<img src="https://skillicons.dev/icons?i=python,fastapi,flask,django,sqlite,html,css,js,tailwind,git,github,vscode,postman"/>
 
----
-
-# 🚀 Technologies
-
-### Languages
-
-- Python
-
-### Backend
-
-- FastAPI
-- Flask
-- Django (Learning)
-
-### Databases
-
-- TinyDB
-- SQLite
-- JSON
-
-### Frontend (for Backend Projects)
-
-- HTML
-- CSS
-- JavaScript
-- Tailwind CSS
-
-### Tools
-
-- Git
-- GitHub
-- Postman
-- VS Code
+</p>
 
 ---
 
 # 📈 Currently Learning
 
-- Authentication & Authorization
+- 🔐 Authentication & Authorization
 - JWT
-- SQL Databases
 - PostgreSQL
 - Redis
 - Docker
@@ -143,17 +136,59 @@ Every project focuses on writing clean, maintainable, and modular code while lea
 
 # 🎯 Goals
 
-- Build production-style backend applications
-- Write clean and modular Python code
-- Improve API design skills
+- Build production-ready backend applications
+- Write clean and maintainable Python code
+- Improve REST API design skills
 - Learn scalable backend architecture
 - Explore modern backend technologies
 
 ---
 
+# 📊 GitHub Stats
+
+<p align="center">
+
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=ARUN-PRASATH-14&show_icons=true&theme=tokyonight&hide_border=true"/>
+
+<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ARUN-PRASATH-14&layout=compact&theme=tokyonight&hide_border=true"/>
+
+</p>
+
+---
+
+# 🔥 Contribution Graph
+
+<p align="center">
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=ARUN-PRASATH-14&theme=tokyo-night&hide_border=true"/>
+
+</p>
+
+---
+
+# 🏆 Skills
+
+<p align="center">
+
+<img src="https://img.shields.io/badge/API%20Development-009688?style=flat-square"/>
+
+<img src="https://img.shields.io/badge/Backend-3776AB?style=flat-square"/>
+
+<img src="https://img.shields.io/badge/Automation-7952B3?style=flat-square"/>
+
+<img src="https://img.shields.io/badge/File%20Handling-2EA44F?style=flat-square"/>
+
+<img src="https://img.shields.io/badge/Database-FF9800?style=flat-square"/>
+
+<img src="https://img.shields.io/badge/Python-FFD43B?style=flat-square"/>
+
+</p>
+
+---
+
 # 🤝 Contributions
 
-Suggestions, feedback, and improvements are always welcome.
+Suggestions, improvements, and feedback are always welcome.
 
 Feel free to fork the repository and submit a Pull Request.
 
@@ -165,16 +200,26 @@ Feel free to fork the repository and submit a Pull Request.
 
 Computer Science Engineering Student
 
-Interested in Python, Backend Development, AI/ML, Data Science, Automation, and Modern Software Engineering.
+Interested in **Python, Backend Development, AI/ML, Data Science, Automation, and Modern Software Engineering.**
 
-### Connect with me
+### 🌐 Connect With Me
 
-💼 LinkedIn  
-www.linkedin.com/in/arun-prasath-c
+<p>
 
-💻 GitHub  
-https://github.com/ARUN-PRASATH-14
+<a href="https://www.linkedin.com/in/arun-prasath-c">
+<img src="https://skillicons.dev/icons?i=linkedin" height="45"/>
+</a>
+
+<a href="https://github.com/ARUN-PRASATH-14">
+<img src="https://skillicons.dev/icons?i=github" height="45"/>
+</a>
+
+</p>
 
 ---
 
-⭐ Thank you for visiting this repository!
+<p align="center">
+
+⭐ **If you found this repository useful, consider giving it a Star!**
+
+</p>
