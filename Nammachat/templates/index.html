@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nammachat | Real-Time Messaging Platform</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body style="display:flex; align-items:center; justify-content:center; height:100vh;">
+  <div style="text-align:center;">
+    <h1 style="font-family:var(--font-brand); font-size:2.5rem; color:var(--accent-purple); margin-bottom:12px;">Nammachat</h1>
+    <p style="color:var(--text-muted);">Ungaloda Own Messaging App - Let's Stay Connected</p>
+  </div>
+  <script src="/static/js/auth.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const token = Auth.getToken();
+      if (token) {
+        window.location.href = "/chat";
+      } else {
+        window.location.href = "/login";
+      }
+    });
+  </script>
+</body>
+</html>

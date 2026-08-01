@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Nammachat</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card" id="login-card">
+      <div class="auth-brand">
+        <h1>Nammachat</h1>
+        <p>Ungaloda Own Messaging App - Let's Stay Connected</p>
+      </div>
+
+      <div id="error-alert" class="alert-error"></div>
+      <div id="success-alert" class="alert-error" style="background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.3); color: var(--status-online);"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="identifier">Username or Email</label>
+          <input type="text" id="identifier" class="form-input" placeholder="e.g. arun or arun@example.com" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <div class="forgot-pwd-row">
+            <label class="form-label" for="password" style="margin-bottom:0;">Password</label>
+            <a href="#" class="forgot-pwd-link" id="open-reset-btn">Forgot Password?</a>
+          </div>
+          <div class="pwd-wrapper">
+            <input type="password" id="password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+            <button type="button" class="pwd-toggle-btn" id="toggle-pwd-btn" title="Toggle password visibility">
+              <i class="far fa-eye" id="pwd-eye-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit-btn" id="login-btn">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="/register">Create Account</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="reset-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
+        <h2 style="font-family:var(--font-heading); font-size:1.2rem;">Reset Password</h2>
+        <button id="close-reset-modal" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size:1.2rem;"><i class="fas fa-times"></i></button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">Enter your registered username or email and choose a new password.</p>
+
+      <div id="reset-error-alert" class="alert-error"></div>
+
+      <form id="reset-form">
+        <div class="form-group">
+          <label class="form-label" for="reset-identifier">Username or Email</label>
+          <input type="text" id="reset-identifier" class="form-input" placeholder="e.g. arun" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reset-new-password">New Password</label>
+          <div class="pwd-wrapper">
+            <input type="password" id="reset-new-password" class="form-input" placeholder="At least 6 characters" required minlength="6">
+            <button type="button" class="pwd-toggle-btn" id="toggle-reset-pwd-btn" title="Toggle visibility">
+              <i class="far fa-eye" id="reset-pwd-eye-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;" id="reset-submit-btn">
+          <i class="fas fa-key"></i> Update Password
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (Auth.getToken()) {
+        window.location.href = "/chat";
+        return;
+      }
+
+      // GSAP Entrance
+      gsap.fromTo("#login-card", 
+        { opacity: 0, y: 30, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power2.out" }
+      );
+
+      // Toggle Eye Icon for Login Password
+      const pwdInput = document.getElementById("password");
+      const togglePwdBtn = document.getElementById("toggle-pwd-btn");
+      const pwdEyeIcon = document.getElementById("pwd-eye-icon");
+
+      togglePwdBtn.addEventListener("click", () => {
+        const isPassword = pwdInput.type === "password";
+        pwdInput.type = isPassword ? "text" : "password";
+        pwdEyeIcon.className = isPassword ? "far fa-eye-slash" : "far fa-eye";
+      });
+
+      // Login Form Submit
+      const loginForm = document.getElementById("login-form");
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const identifier = document.getElementById("identifier").value.trim();
+        const password = document.getElementById("password").value;
+        const btn = document.getElementById("login-btn");
+
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Authenticating...`;
+
+        try {
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username_or_email: identifier, password: password })
+          });
+
+          if (!res.ok) {
+            const err = await res.json();
+            Auth.showError("error-alert", err.detail || "Invalid login credentials");
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fas fa-sign-in-alt"></i> Sign In`;
+            return;
+          }
+
+          const data = await res.json();
+          Auth.setToken(data.access_token);
+          Auth.setUser(data.user);
+          window.location.href = "/chat";
+        } catch (err) {
+          Auth.showError("error-alert", "Failed to connect to server. Check your connection.");
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fas fa-sign-in-alt"></i> Sign In`;
+        }
+      });
+
+      // Forgot Password Modal Handlers
+      const resetModal = document.getElementById("reset-modal");
+      const openResetBtn = document.getElementById("open-reset-btn");
+      const closeResetBtn = document.getElementById("close-reset-modal");
+      const resetForm = document.getElementById("reset-form");
+
+      openResetBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        resetModal.classList.add("active");
+      });
+
+      closeResetBtn.addEventListener("click", () => {
+        resetModal.classList.remove("active");
+      });
+
+      // Toggle Eye Icon for Reset Password Modal
+      const resetPwdInput = document.getElementById("reset-new-password");
+      const toggleResetPwdBtn = document.getElementById("toggle-reset-pwd-btn");
+      const resetPwdEyeIcon = document.getElementById("reset-pwd-eye-icon");
+
+      toggleResetPwdBtn.addEventListener("click", () => {
+        const isPassword = resetPwdInput.type === "password";
+        resetPwdInput.type = isPassword ? "text" : "password";
+        resetPwdEyeIcon.className = isPassword ? "far fa-eye-slash" : "far fa-eye";
+      });
+
+      resetForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const usernameOrEmail = document.getElementById("reset-identifier").value.trim();
+        const newPassword = resetPwdInput.value;
+        const resetSubmitBtn = document.getElementById("reset-submit-btn");
+
+        resetSubmitBtn.disabled = true;
+        resetSubmitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Updating...`;
+
+        try {
+          const res = await fetch("/api/auth/reset-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username_or_email: usernameOrEmail,
+              new_password: newPassword
+            })
+          });
+
+          if (!res.ok) {
+            const err = await res.json();
+            Auth.showError("reset-error-alert", err.detail || "Password reset failed");
+            resetSubmitBtn.disabled = false;
+            resetSubmitBtn.innerHTML = `<i class="fas fa-key"></i> Update Password`;
+            return;
+          }
+
+          const data = await res.json();
+          resetModal.classList.remove("active");
+
+          const successEl = document.getElementById("success-alert");
+          if (successEl) {
+            successEl.textContent = data.message;
+            successEl.style.display = "block";
+          }
+          document.getElementById("identifier").value = usernameOrEmail;
+          document.getElementById("password").value = "";
+
+          resetSubmitBtn.disabled = false;
+          resetSubmitBtn.innerHTML = `<i class="fas fa-key"></i> Update Password`;
+        } catch (err) {
+          Auth.showError("reset-error-alert", "Server connection error");
+          resetSubmitBtn.disabled = false;
+          resetSubmitBtn.innerHTML = `<i class="fas fa-key"></i> Update Password`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

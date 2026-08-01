@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Nammachat</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card" id="register-card">
+      <div class="auth-brand">
+        <h1>Nammachat</h1>
+        <p>Ungaloda Own Messaging App - Let's Stay Connected</p>
+      </div>
+
+      <div id="error-alert" class="alert-error"></div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input type="text" id="username" class="form-input" placeholder="e.g. arun" required pattern="^[a-zA-Z0-9_]{3,30}$" title="3-30 letters, numbers, or underscores">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="arun@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="pwd-wrapper">
+            <input type="password" id="password" class="form-input" placeholder="At least 6 characters" required minlength="6">
+            <button type="button" class="pwd-toggle-btn" id="toggle-pwd-btn" title="Toggle password visibility">
+              <i class="far fa-eye" id="pwd-eye-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="bio">Bio (Optional)</label>
+          <input type="text" id="bio" class="form-input" placeholder="Coding enthusiast / Student">
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit-btn" id="register-btn">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already registered? <a href="/login">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (Auth.getToken()) {
+        window.location.href = "/chat";
+        return;
+      }
+
+      gsap.fromTo("#register-card", 
+        { opacity: 0, y: 30, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power2.out" }
+      );
+
+      // Toggle Eye Icon for Register Password
+      const pwdInput = document.getElementById("password");
+      const togglePwdBtn = document.getElementById("toggle-pwd-btn");
+      const pwdEyeIcon = document.getElementById("pwd-eye-icon");
+
+      togglePwdBtn.addEventListener("click", () => {
+        const isPassword = pwdInput.type === "password";
+        pwdInput.type = isPassword ? "text" : "password";
+        pwdEyeIcon.className = isPassword ? "far fa-eye-slash" : "far fa-eye";
+      });
+
+      const registerForm = document.getElementById("register-form");
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const bio = document.getElementById("bio").value.trim();
+        const btn = document.getElementById("register-btn");
+
+        if (password.length < 6) {
+          Auth.showError("error-alert", "Password must be at least 6 characters long.");
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fas fa-user-plus"></i> Create Account`;
+          return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Creating Account...`;
+
+        try {
+          const res = await fetch("/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: username,
+              email: email,
+              password: password,
+              bio: bio || "Hey there! I am using Nammachat."
+            })
+          });
+
+          if (!res.ok) {
+            const err = await res.json();
+            Auth.showError("error-alert", err.detail || "Registration failed");
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fas fa-user-plus"></i> Create Account`;
+            return;
+          }
+
+          const data = await res.json();
+          Auth.setToken(data.access_token);
+          Auth.setUser(data.user);
+          window.location.href = "/chat";
+        } catch (err) {
+          Auth.showError("error-alert", "Failed to connect to server");
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fas fa-user-plus"></i> Create Account`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

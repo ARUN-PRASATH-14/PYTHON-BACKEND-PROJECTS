@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nammachat | Messaging App</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/chat.css?v=1.0.4">
+</head>
+<body>
+
+  <!-- Toast Notifications Container -->
+  <div id="toast-container"></div>
+
+  <!-- Main Application Layout -->
+  <div class="chat-layout">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="chat-sidebar">
+      <div class="sidebar-header">
+        <div class="user-profile-summary">
+          <div class="avatar-wrapper">
+            <img id="my-avatar" class="avatar-img" src="/static/images/default-avatar.svg" alt="Profile">
+            <span class="status-badge status-online"></span>
+          </div>
+          <div class="user-details">
+            <h3 id="my-username">Loading...</h3>
+            <p id="my-bio">Loading bio...</p>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <button class="icon-btn" id="edit-profile-btn" title="Edit Profile"><i class="fas fa-cog"></i></button>
+          <button class="icon-btn" id="logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+      </div>
+
+      <!-- User Search -->
+      <div class="sidebar-search">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="search-input" placeholder="Search users...">
+        </div>
+      </div>
+
+      <!-- Conversations & Search Lists -->
+      <div class="sidebar-content">
+        <div id="search-results" style="display: none;"></div>
+        <div id="conversations-list"></div>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN CHAT AREA -->
+    <main class="chat-main">
+      
+      <!-- Drag and Drop Overlay -->
+      <div id="drag-overlay" class="drag-overlay">
+        <i class="fas fa-cloud-upload-alt" style="font-size: 3.5rem; margin-bottom: 12px;"></i>
+        <span>Drop file here to upload to Nammachat</span>
+      </div>
+
+      <!-- Empty State View -->
+      <div id="empty-chat-view" class="empty-chat-view">
+        <i class="fas fa-comments"></i>
+        <h2>Welcome to Nammachat</h2>
+        <p>Ungaloda Own Messaging App - Let's Stay Connected</p>
+      </div>
+
+      <!-- Active Chat View -->
+      <div id="active-chat-view" style="display: none; flex-direction: column; height: 100%;">
+        
+        <!-- Chat Header -->
+        <header class="chat-header">
+          <div class="chat-partner-info">
+            <button class="icon-btn mobile-back-btn" id="mobile-back-btn" title="Back to chats"><i class="fas fa-arrow-left"></i></button>
+            <div class="avatar-wrapper">
+              <img id="header-avatar" class="avatar-img" src="/static/images/default-avatar.svg" alt="User">
+              <span id="header-badge" class="status-badge status-offline"></span>
+            </div>
+            <div class="chat-partner-details">
+              <h2 id="header-name">Partner Name</h2>
+              <p id="header-status">Offline</p>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="icon-btn" id="chat-search-btn" title="Search in chat"><i class="fas fa-search"></i></button>
+            <div id="typing-indicator" class="typing-indicator-text" style="display: none;">
+              <i class="fas fa-pencil-alt"></i> typing...
+            </div>
+          </div>
+        </header>
+
+        <!-- In-Chat Search Bar (Kept!) -->
+        <div id="in-chat-search-box" style="display:none; padding:10px 20px; background:var(--bg-card); border-bottom:1px solid var(--border-color);">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <i class="fas fa-search" style="color:var(--text-muted);"></i>
+            <input type="text" id="in-chat-search-input" class="form-input" placeholder="Find text in conversation..." style="padding:6px 12px; font-size:0.88rem;">
+            <button id="close-chat-search" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer;"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+
+        <!-- Messages History Container -->
+        <div id="messages-container" class="messages-container"></div>
+
+        <!-- Attachment / Reply Preview Container -->
+        <div id="attachment-preview" style="padding: 0 24px;"></div>
+
+        <!-- Message Input Toolbar -->
+        <div class="chat-input-area">
+          <div class="input-container">
+            <button type="button" class="icon-btn" id="emoji-btn" title="Add Emoji"><i class="far fa-smile"></i></button>
+            <button type="button" class="icon-btn" id="attach-btn" title="Attach File"><i class="fas fa-paperclip"></i></button>
+            <input type="file" id="file-input" style="display: none;">
+
+            <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+            <button type="button" class="send-btn" id="send-btn" title="Send Message">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Emoji Picker Popover -->
+        <div id="emoji-popover" class="emoji-picker-popover"></div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="profile-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+        <h2 style="font-family:var(--font-heading); font-size:1.25rem;">Edit Profile</h2>
+        <button id="close-profile-modal" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size:1.2rem;"><i class="fas fa-times"></i></button>
+      </div>
+
+      <form id="profile-form">
+        <div class="form-group">
+          <label class="form-label" for="edit-username">Username</label>
+          <input type="text" id="edit-username" class="form-input" required pattern="^[a-zA-Z0-9_]{3,30}$">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-bio">Bio</label>
+          <input type="text" id="edit-bio" class="form-input" placeholder="Your status bio...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-status">Custom Status</label>
+          <input type="text" id="edit-status" class="form-input" placeholder="Available, Coding, Busy...">
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Message Modal -->
+  <div id="edit-msg-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
+        <h2 style="font-family:var(--font-heading); font-size:1.2rem;"><i class="fas fa-pencil-alt" style="color:var(--accent-purple); margin-right:8px;"></i>Edit Message</h2>
+        <button id="close-edit-msg-modal" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size:1.2rem;"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="edit-msg-form">
+        <div class="form-group">
+          <label class="form-label" for="edit-msg-content">Message Content</label>
+          <input type="text" id="edit-msg-content" class="form-input" required autocomplete="off">
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+          <button type="button" class="btn btn-secondary" id="cancel-edit-msg-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Save Edit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Message Modal -->
+  <div id="delete-msg-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
+        <h2 style="font-family:var(--font-heading); font-size:1.2rem; color:var(--status-offline);"><i class="fas fa-trash-alt" style="margin-right:8px;"></i>Delete Message</h2>
+        <button id="close-delete-msg-modal" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size:1.2rem;"><i class="fas fa-times"></i></button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px;">Are you sure you want to delete this message? This action cannot be undone.</p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-secondary" id="cancel-delete-msg-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete-msg-btn"><i class="fas fa-trash"></i> Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Lightbox Modal -->
+  <div id="image-viewer-modal" class="modal-overlay image-lightbox-modal">
+    <button id="close-image-viewer" class="lightbox-close-btn" title="Close"><i class="fas fa-times"></i></button>
+    <a id="download-image-lightbox" href="" target="_blank" class="lightbox-download-btn" title="Download Full Image"><i class="fas fa-download"></i></a>
+    <img id="lightbox-full-img" src="" alt="Full view">
+  </div>
+
+  <!-- JS Dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/websocket.js"></script>
+  <script src="/static/js/emoji.js"></script>
+  <script src="/static/js/files.js"></script>
+  <script src="/static/js/notifications.js"></script>
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>
