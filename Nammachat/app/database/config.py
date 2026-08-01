@@ -2,9 +2,9 @@ import os
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    MONGODB_URL: str = "mongodb+srv://arunpvt2005_db_user:tZoglkTeh9fDn1i8@cluster0.4dxtbsi.mongodb.net/nammachat_db?retryWrites=true&w=majority"
-    DATABASE_NAME: str = "nammachat_db"
-    JWT_SECRET_KEY: str = "nammachat_super_secret_jwt_key_2026_production_quality"
+    MONGODB_URL: str = os.getenv("MONGODB_URL", "mongodb://localhost:27017/nammachat_db")
+    DATABASE_NAME: str = os.getenv("DATABASE_NAME", "nammachat_db")
+    JWT_SECRET_KEY: str = os.getenv("SECRET_KEY", "your_secret_jwt_key_here")
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 43200
     UPLOAD_DIR: str = "uploads"
