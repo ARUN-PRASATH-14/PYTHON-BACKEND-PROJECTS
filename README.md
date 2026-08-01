@@ -44,7 +44,7 @@ A production-grade, 1-to-1 real-time web messaging application built with **Fast
 
 # ⭐ Featured Project 2: PrepTrack 📚
 
-### 🌐 Live App: https://prep-track-eight.vercel.app/ | 📁 Source: [`/PrepTrack`](/PrepTrack)
+### 🌐 Live App: https://prep-track-eight.vercel.app/ | 📁 Source: [`/prep-task`](/prep-task)
 
 A production-inspired **placement preparation and interview tracking platform** built with **FastAPI**, **TinyDB**, **Tailwind CSS**, and **Vanilla JavaScript**. Designed to help students organize study plans, coding practice, interview preparation, and progress analytics through a clean and responsive dashboard.
 
