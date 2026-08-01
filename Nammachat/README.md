@@ -1,12 +1,40 @@
 <p align="center">
 
-# 💬 NammaChat
+<img src="https://capsule-render.vercel.app/api?type=waving&color=6C63FF&height=250&section=header&text=NammaChat&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=38"/>
+
+</p>
+
+<h1 align="center">💬 NammaChat</h1>
+
+<p align="center">
 
 ### Modern Open-Source Real-Time Messaging Platform
 
-**Secure • Fast • Real-Time • Open Source**
+Built with **FastAPI • MongoDB Atlas • WebSockets • Vanilla JavaScript**
 
-🌐 **Live Demo:** https://nammachat-rose.vercel.app
+</p>
+
+<p align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&duration=3000&pause=1000&center=true&vCenter=true&width=900&lines=Real-Time+Messaging;FastAPI+%2B+MongoDB+Atlas;Native+WebSockets;Modern+Glassmorphism+UI;Open+Source+Project"/>
+
+</p>
+
+<p align="center">
+
+<a href="https://nammachat-rose.vercel.app">
+<img src="https://img.shields.io/badge/🌐_Live_Demo-Visit-6C63FF?style=for-the-badge"/>
+</a>
+
+<img src="https://img.shields.io/badge/FastAPI-Async_API-009688?style=for-the-badge"/>
+
+<img src="https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge"/>
+
+<img src="https://img.shields.io/badge/WebSockets-Real_Time-orange?style=for-the-badge"/>
+
+<img src="https://img.shields.io/badge/Open_Source-❤-red?style=for-the-badge"/>
+
+<img src="https://img.shields.io/badge/Status-Active_Development-success?style=for-the-badge"/>
 
 </p>
 
@@ -14,177 +42,226 @@
 
 # 🚀 Overview
 
-NammaChat is a modern real-time messaging platform built with **FastAPI**, **MongoDB Atlas**, **WebSockets**, and **Vanilla JavaScript**. It enables registered users to communicate instantly with secure authentication, real-time messaging, media sharing, and a responsive user interface.
+NammaChat is a production-inspired real-time messaging platform designed to demonstrate modern backend architecture, asynchronous communication, secure authentication, and responsive web application development.
 
-The project follows a production-inspired architecture with modular backend design, JWT authentication, asynchronous APIs, and persistent cloud storage.
+The platform combines **FastAPI**, **MongoDB Atlas**, **Native WebSockets**, and **Vanilla JavaScript** to deliver instant messaging, secure file sharing, and a modern communication experience.
 
 ---
 
-# ✨ What We Have Implemented
+# ✨ Core Features
 
-### 🔐 Authentication & Security
+## 💬 Real-Time Communication
 
-- User Registration & Login
+- Native WebSocket communication
+- One-to-one messaging
+- Instant message synchronization
+- Conversation history
+- Read receipts
+- Delivery status
+- In-chat keyword search
+- Automatic reconnection handling
+
+---
+
+## 🔐 Authentication & Security
+
 - JWT Authentication
 - BCrypt Password Hashing
-- Protected API Routes
-- Secure WebSocket Authentication
+- Protected API Endpoints
+- Authenticated WebSocket Handshake
 - Input Validation
 - XSS Protection
+- Secure Session Management
 
 ---
 
-### 💬 Real-Time Messaging
+## 📁 Media Sharing
 
-- One-to-One Messaging
-- Native WebSocket Communication
-- Live Message Delivery
-- Conversation History
-- Read Receipts
-- Message Delivery Status
-- In-Chat Keyword Search
+Supports
+
+- 🖼 Images
+- 📄 PDF Documents
+- 📝 Text Files
+- 💻 Source Code Files
+- 📦 ZIP Archives
+
+Features
+
+- Drag & Drop Upload
+- File Preview
+- Blob URL PDF Viewer
+- Image Download
+- Responsive File Cards
 
 ---
 
-### 👤 User Features
+## 👤 User Experience
 
 - Search Registered Users
-- Editable User Profile
+- Editable User Profiles
 - Custom Status
 - Online / Offline Presence
 - Last Seen
-
----
-
-### 📎 File Sharing
-
-- Image Upload
-- PDF Upload
-- Drag & Drop Upload
-- File Preview
-- Download Files
-- Blob URL PDF Viewer
-
----
-
-### 🖼 User Experience
-
-- Modern Glassmorphism UI
-- Responsive Design
-- GSAP Animations
 - Emoji Support
-- Image Lightbox Viewer
+- Glassmorphism Design
+- Responsive Layout
+- GSAP Animations
+
+---
+
+## 🔔 Smart Notifications
+
 - Browser Notifications
 - Toast Notifications
+- Web Audio Notification Sound
+- Background Notification Support
 
 ---
 
 # 🏗 Technical Highlights
 
-- ⚡ Native WebSockets for real-time communication
-- 🔄 Async FastAPI backend
-- ☁ MongoDB Atlas cloud database
-- 🔐 JWT-based authentication
-- 🔑 BCrypt password hashing
-- 📦 Modular backend architecture
-- 📂 Deterministic conversation IDs
-- 🔔 Browser notification system
-- 🎵 Web Audio API notification sounds
+### ⚡ Real-Time Engine
+
+- Native WebSockets
+- Async FastAPI
+- Event-driven messaging
+- Automatic reconnection strategy
+
+### ☁ Cloud Database
+
+- MongoDB Atlas
+- Async Motor Driver
+- Persistent Conversations
+- User Profiles
+- Message Storage
+
+### 🔄 Conversation Architecture
+
+Deterministic Conversation IDs ensure both users always share the same conversation regardless of who initiates the chat.
+
+Example
+
+```
+john + arun
+
+↓
+
+arun_john
+```
+
+Both users always load the same conversation document.
 
 ---
 
-# 🛠 Tech Stack
+### 📎 File Processing
 
-### Frontend
+- Base64 Upload Handling
+- Blob URL Generation
+- Browser-native PDF Rendering
+- Image Lightbox Preview
 
-- HTML5
-- CSS3
-- JavaScript (ES6)
-- GSAP
-- Web Audio API
+---
 
-### Backend
+### 🛡 Security
 
-- FastAPI
-- Uvicorn
-- Native WebSockets
-- Python AsyncIO
-- JWT
-- Passlib (BCrypt)
-- Pydantic
+- JWT Tokens (HS256)
+- BCrypt Password Encryption
+- Authenticated WebSockets
+- HTML Escaping
+- Pydantic Validation
+- Regex Username Validation
 
-### Database
+---
 
-- MongoDB Atlas
-- Motor (Async MongoDB Driver)
+# 🛠 Technology Stack
 
-### Deployment
-
-- Vercel
-- Render
+| Layer | Technology |
+|--------|------------|
+| Backend | FastAPI |
+| Runtime | Python 3.12 |
+| Database | MongoDB Atlas |
+| Database Driver | Motor |
+| Authentication | JWT |
+| Password Security | BCrypt |
+| Validation | Pydantic |
+| Real-Time Engine | Native WebSockets |
+| Frontend | HTML5 |
+| Styling | CSS3 |
+| Client Logic | JavaScript ES6 |
+| Animations | GSAP 3 |
+| Notifications | Web Audio API |
+| Deployment | Vercel |
 
 ---
 
 # 📂 Architecture
 
 ```text
-Client (Browser)
-        │
-        ▼
-HTML • CSS • JavaScript
-        │
- REST API + WebSockets
-        │
-        ▼
-FastAPI Backend
-   │             │
-   ▼             ▼
-MongoDB Atlas   WebSocket Manager
+                  Browser
+
+                      │
+
+          HTML • CSS • JavaScript
+
+                      │
+
+        REST API + Native WebSockets
+
+                      │
+
+                FastAPI Backend
+
+          ┌───────────┴───────────┐
+
+          │                       │
+
+          ▼                       ▼
+
+   MongoDB Atlas          WebSocket Manager
+
+          │
+
+          ▼
+
+ Persistent Conversations
 ```
 
 ---
 
-# 📌 Current Features
+# ✅ Implemented
 
-✅ Secure Authentication
-
-✅ One-to-One Messaging
-
-✅ Real-Time Chat
-
-✅ User Search
-
-✅ Online / Offline Status
-
-✅ Last Seen
-
-✅ Image Sharing
-
-✅ PDF Sharing
-
-✅ Drag & Drop Upload
-
-✅ Read Receipts
-
-✅ Delivery Status
-
-✅ Emoji Support
-
-✅ Browser Notifications
+- User Authentication
+- JWT Authorization
+- Real-Time Messaging
+- Message Delivery
+- Read Receipts
+- User Search
+- Online Status
+- Last Seen
+- Profile Management
+- Image Sharing
+- PDF Sharing
+- File Upload
+- Drag & Drop
+- Emoji Support
+- Browser Notifications
+- Responsive UI
 
 ---
 
-# 🚀 Future Roadmap
+# 🚀 Roadmap
 
-- Group Chats
-- Voice Messages
-- Video Sharing
-- Message Reactions
-- Pinned Messages
-- End-to-End Encryption (E2EE)
-- WebRTC Audio & Video Calling
-- Push Notifications
-- Mobile Application
+- [ ] End-to-End Encryption (AES-GCM)
+- [ ] Group Chats
+- [ ] Public Channels
+- [ ] Voice Notes
+- [ ] WebRTC Audio Calling
+- [ ] WebRTC Video Calling
+- [ ] Message Reactions
+- [ ] Starred Messages
+- [ ] Pinned Messages
+- [ ] Progressive Web App
+- [ ] Mobile Application
 
 ---
 
@@ -204,9 +281,15 @@ uvicorn main:app --reload
 
 # 🤝 Contributing
 
-Contributions, feature requests, and bug reports are always welcome.
+Contributions are welcome.
 
-Feel free to fork the repository and submit a Pull Request.
+You can contribute by:
+
+- Fixing bugs
+- Improving performance
+- Adding new features
+- Improving documentation
+- Opening Pull Requests
 
 ---
 
@@ -230,8 +313,14 @@ https://www.linkedin.com/in/arun-prasath-c
 
 <p align="center">
 
-⭐ If you like NammaChat, consider giving this repository a Star!
+⭐ If you like NammaChat, consider giving this repository a Star.
 
-Made with ❤️ using FastAPI, MongoDB & WebSockets.
+Made with ❤️ using FastAPI, MongoDB Atlas & Native WebSockets.
+
+</p>
+
+<p align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=6C63FF&height=120&section=footer"/>
 
 </p>
