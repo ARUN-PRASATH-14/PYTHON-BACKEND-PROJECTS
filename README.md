@@ -28,7 +28,7 @@ This repository contains hands-on backend applications that demonstrate my under
 
 ---
 
-# ⭐ Featured Project: Nammachat 💬
+# ⭐ Featured Project 1: Nammachat 💬
 
 ### 🌐 Live App: [https://nammachat-rose.vercel.app](https://nammachat-rose.vercel.app) | 📁 Source: [`/Nammachat`](/Nammachat)
 
@@ -41,6 +41,24 @@ A production-grade, 1-to-1 real-time web messaging application built with **Fast
 - 🖼️ **Aspect-Ratio Lightbox** for high-resolution image viewing & download
 - 🎵 **Synthesized Web Audio Notifications** (dual-tone sound chime) + glassmorphic mobile toast alerts
 - ⚙️ **User Profile Management** with JWT auth & custom status updates
+
+# ⭐ Featured Project 2: PrepTrack 📚
+
+### 🌐 Live App: https://prep-track-eight.vercel.app/ | 📁 Source: [`/PrepTrack`](/PrepTrack)
+
+A production-inspired **placement preparation and interview tracking platform** built with **FastAPI**, **TinyDB**, **Tailwind CSS**, and **Vanilla JavaScript**. Designed to help students organize study plans, coding practice, interview preparation, and progress analytics through a clean and responsive dashboard.
+
+#### Features:
+- ⚡ **Modular FastAPI Backend** with RESTful API architecture and clean separation of routes, services, models, and database layers.
+- 🔐 **Secure Authentication** using JWT tokens, BCrypt password hashing, and protected API endpoints.
+- 📋 **Smart Task Management** to create, edit, complete, delete, search, and categorize study tasks.
+- 💻 **Coding Problem Tracker** for recording solved problems with platform, difficulty, and personal notes.
+- 📊 **Interactive Analytics Dashboard** featuring progress charts, study statistics, completion rates, and preparation insights powered by Chart.js.
+- 🔥 **Daily Study Streak Engine** to encourage consistency and maintain interview preparation habits.
+- ⏱️ **Study Time Tracking** with daily learning logs and preparation summaries.
+- 📱 **Responsive Modern UI** built with Tailwind CSS, optimized for desktop, tablet, and mobile devices.
+- 💾 **Lightweight TinyDB Storage** providing fast, persistent local data storage without requiring a dedicated database server.
+- 🎯 **Placement-Focused Workflow** that centralizes tasks, coding practice, interview preparation, and progress tracking into one application.
 
 ---
 
