@@ -28,6 +28,22 @@ This repository contains hands-on backend applications that demonstrate my under
 
 ---
 
+# ⭐ Featured Project: Nammachat 💬
+
+### 🌐 Live App: [https://nammachat-rose.vercel.app](https://nammachat-rose.vercel.app) | 📁 Source: [`/Nammachat`](/Nammachat)
+
+A production-grade, 1-to-1 real-time web messaging application built with **FastAPI**, **WebSockets**, **MongoDB Atlas**, **HTML5/CSS3/JS**, and **Vercel Serverless**.
+
+#### Features:
+- ⚡ **Real-Time Direct Messaging (< 100ms)** powered by WebSockets + background REST fallback
+- 🔍 **In-Chat Message Search** for finding keywords inside conversations
+- 📁 **File & Document Viewer** converting base64 streams to Blob URLs for native browser viewing
+- 🖼️ **Aspect-Ratio Lightbox** for high-resolution image viewing & download
+- 🎵 **Synthesized Web Audio Notifications** (dual-tone sound chime) + glassmorphic mobile toast alerts
+- ⚙️ **User Profile Management** with JWT auth & custom status updates
+
+---
+
 # 💡 What I Can Build
 
 ## 🌐 REST APIs
