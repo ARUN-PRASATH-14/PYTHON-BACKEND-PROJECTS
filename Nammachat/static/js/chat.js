@@ -86,21 +86,93 @@ document.addEventListener("DOMContentLoaded", async () => {
   const sendBtn = document.getElementById("send-btn");
   const attachmentPreviewArea = document.getElementById("attachment-preview");
 
-  // Profile Settings Elements
+  // Profile Settings Elements & Handlers
   const profileModal = document.getElementById("profile-modal");
   const editProfileBtn = document.getElementById("edit-profile-btn");
   const closeProfileModalBtn = document.getElementById("close-profile-modal");
   const profileForm = document.getElementById("profile-form");
 
-  // In-Chat Search UI
-  const chatSearchBtn = document.getElementById("chat-search-btn");
-  const inChatSearchBox = document.getElementById("in-chat-search-box");
-  const inChatSearchInput = document.getElementById("in-chat-search-input");
-  const closeChatSearchBtn = document.getElementById("close-chat-search");
+  editProfileBtn?.addEventListener("click", () => {
+    const editUsernameInput = document.getElementById("edit-username");
+    const editBioInput = document.getElementById("edit-bio");
+    const editStatusInput = document.getElementById("edit-status");
 
-  // Image Lightbox Viewer Elements
+    if (editUsernameInput) editUsernameInput.value = currentUser.username || "";
+    if (editBioInput) editBioInput.value = currentUser.bio || "";
+    if (editStatusInput) editStatusInput.value = currentUser.custom_status || "";
+
+    profileModal?.classList.add("active");
+  });
+
+  closeProfileModalBtn?.addEventListener("click", () => {
+    profileModal?.classList.remove("active");
+  });
+
+  profileModal?.addEventListener("click", (e) => {
+    if (e.target === profileModal) {
+      profileModal.classList.remove("active");
+    }
+  });
+
+  profileForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const newUsername = document.getElementById("edit-username")?.value.trim();
+    const newBio = document.getElementById("edit-bio")?.value.trim();
+    const newStatus = document.getElementById("edit-status")?.value.trim();
+
+    if (!newUsername) return;
+
+    try {
+      const res = await Auth.fetchWithAuth("/api/auth/profile", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: newUsername,
+          bio: newBio,
+          custom_status: newStatus
+        })
+      });
+
+      if (res && res.ok) {
+        const data = await res.json();
+        const updatedUser = data.user || data;
+        currentUser = updatedUser;
+        Auth.setCurrentUser(updatedUser);
+        renderMyProfile();
+        profileModal?.classList.remove("active");
+        if (typeof NotificationManager !== "undefined") {
+          NotificationManager.showToast("Success", "Profile updated successfully!", updatedUser.profile_pic);
+        }
+      } else {
+        const err = await res.json();
+        alert(err.detail || "Failed to update profile");
+      }
+    } catch (err) {
+      console.error("Profile save error:", err);
+    }
+  });
+
+  // Render Logged-in User Profile Header
+  function renderMyProfile() {
+    if (myAvatarEl) myAvatarEl.src = currentUser.profile_pic || "/static/images/default-avatar.svg";
+    if (myUsernameEl) myUsernameEl.textContent = currentUser.username;
+    if (myBioEl) myBioEl.textContent = currentUser.bio || "Hey there! I am using Nammachat.";
+  }
+  renderMyProfile();
+
+  // Fullscreen Image Lightbox Handlers
   const imageViewerModal = document.getElementById("image-viewer-modal");
   const closeImageViewerBtn = document.getElementById("close-image-viewer");
+
+  window.openImageViewer = (src) => {
+    const fullImg = document.getElementById("lightbox-full-img");
+    const downloadBtn = document.getElementById("download-image-lightbox");
+    if (imageViewerModal && fullImg) {
+      fullImg.src = src;
+      if (downloadBtn) downloadBtn.href = src;
+      imageViewerModal.classList.add("active");
+    }
+  };
 
   closeImageViewerBtn?.addEventListener("click", () => {
     imageViewerModal?.classList.remove("active");
@@ -111,14 +183,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       imageViewerModal.classList.remove("active");
     }
   });
-
-  // Render Logged-in User Profile Header
-  function renderMyProfile() {
-    myAvatarEl.src = currentUser.profile_pic || "/static/images/default-avatar.svg";
-    myUsernameEl.textContent = currentUser.username;
-    myBioEl.textContent = currentUser.bio || "Hey there! I am using Nammachat.";
-  }
-  renderMyProfile();
 
   // Initialize WebSockets
   wsClient.connect();
@@ -318,13 +382,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     loadConversations();
   }
 
-  // Mobile Back Button
+  // Mobile Back Button (Return to chats list)
   const mobileBackBtn = document.getElementById("mobile-back-btn");
   mobileBackBtn?.addEventListener("click", () => {
     const chatSidebar = document.querySelector(".chat-sidebar");
     if (chatSidebar) {
       chatSidebar.classList.remove("mobile-hidden");
     }
+    emptyChatView.style.display = "flex";
+    activeChatView.style.display = "none";
+    activeChatPartner = null;
+    activeConversationId = null;
   });
 
   // Load Messages from API (Race condition protected)
